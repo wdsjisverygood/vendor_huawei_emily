@@ -1,0 +1,67 @@
+--- a/vendor/etc/init/recovery/init.recovery.huawei.rc
++++ b/vendor/etc/init/recovery/init.recovery.huawei.rc
+@@ -8,7 +8,7 @@
+ 
+     # Set the security context for the init process.
+     # This should occur before anything else (e.g. ueventd) is started.
+-    setcon u:r:init:s0
++    # PE13: unsupported in Android 13 init: setcon u:r:init:s0
+ 
+     start ueventd
+     start charger
+@@ -55,7 +55,7 @@
+     class_reset server
+ 
+ on property:vold.decrypt=trigger_load_persist_props
+-    load_persist_props
++    # PE13: unsupported in Android 13 init: load_persist_props
+ 
+ on property:vold.decrypt=trigger_post_fs_data
+     trigger post-fs-data
+@@ -100,8 +100,8 @@
+     chmod 0660 /sys/devices/platform/viacbp82d_boot/modem_state
+     chown root radio /sys/devices/platform/viacbp82d_boot/modem_state
+ 
+-on cust_parse_action
+-    cust_parse
++# PE13: removed in Android 13 init: on cust_parse_action
++    # PE13: removed in Android 13 init: cust_parse
+ 
+ #start antenna_fpga download
+ on property:sys.system.serv=up
+@@ -143,14 +143,14 @@
+ on property:odm.recovery.start_all_srv=true
+     #for the reason that init cust policy dirs
+     #trigger cust_parse_action
+-    trigger cust_parse_action
++    # PE13: removed action trigger: cust_parse_action
+     # Load properties from /system/ + /factory after fs mount. Place
+     # this in another action so that the load will be scheduled after the prior
+     # issued fs triggers have completed.
+     trigger load_all_props_action
+     setprop sys.system.serv run
+-    load_hwcust_prop_for_recovery
+-    load_persist_props
++    # PE13: unsupported in Android 13 init: load_hwcust_prop_for_recovery
++    # PE13: unsupported in Android 13 init: load_persist_props
+     start logd
+     start tombstoned
+     start hw_ueventd
+@@ -172,7 +172,7 @@
+     class_reset server
+ 
+ on property:vold.decrypt=trigger_load_persist_props
+-    load_persist_props
++    # PE13: unsupported in Android 13 init: load_persist_props
+ 
+ on property:vold.decrypt=trigger_post_fs_data
+     trigger post-fs-data
+@@ -415,7 +415,7 @@
+ on property:vold.status=start
+     exec /system/bin/vdc --wait cryptfs enablefilecrypto
+     init_user0
+-    unlock_user0_key
++    # PE13: unsupported in Android 13 init: unlock_user0_key
+     setprop vold.status end
+ on property:ro.runmode=factory && property:odm.recovery.start_all_srv=true
+     start gpsdaemon

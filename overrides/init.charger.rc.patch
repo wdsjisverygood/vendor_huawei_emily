@@ -1,0 +1,29 @@
+--- a/vendor/etc/init/charger/init.charger.rc
++++ b/vendor/etc/init/charger/init.charger.rc
+@@ -80,8 +80,8 @@
+     chmod 0660 /sys/class/hw_power/charger/charge_data/cca_cccv_sample
+     chown system system /sys/class/hw_power/charger/charge_data/cca_cccv_sample
+ 
+-    trigger cust_parse_action
+-    trigger load_system_props_action
++    # PE13: removed action trigger: cust_parse_action
++    # PE13: removed action trigger: load_system_props_action
+     trigger charger-config-usb_gadget
+     class_start charger
+     wait /dev/block/bootdevice/by-name/oeminfo
+@@ -140,11 +140,11 @@
+ on property:vold.decrypt=trigger_post_fs_data
+     trigger post-fs-data
+ 
+-on cust_parse_action
+-    cust_parse
++# PE13: removed in Android 13 init: on cust_parse_action
++    # PE13: removed in Android 13 init: cust_parse
+ 
+-on load_system_props_action
+-    load_system_props
++# PE13: removed in Android 13 init: on load_system_props_action
++    # PE13: removed in Android 13 init: load_system_props
+ 
+ #service vold /system/bin/vold \
+ #        --blkid_context=u:r:blkid:s0 --blkid_untrusted_context=u:r:blkid_untrusted:s0 \

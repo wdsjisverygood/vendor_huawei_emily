@@ -1,0 +1,11 @@
+--- a/vendor/etc/init/aptouch_daemon.rc
++++ b/vendor/etc/init/aptouch_daemon.rc
+@@ -1,7 +1,7 @@
+ #tp hostprocessing daemon
+ service aptouch /system/vendor/bin/aptouch_daemon
+     user root
+-    group root system shell dsm
++    group root system shell 
+ 
+ on boot
+     start aptouch

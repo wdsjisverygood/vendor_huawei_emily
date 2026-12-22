@@ -1,0 +1,11 @@
+--- a/vendor/etc/init/vendor.huawei.hardware.audio@4.0-service.rc
++++ b/vendor/etc/init/vendor.huawei.hardware.audio@4.0-service.rc
+@@ -7,7 +7,7 @@
+     class hal
+     user audioserver
+     # media gid needed for /dev/fm (radio) and for /data/misc/media (tee)
+-    group audio camera drmrpc inet media mediadrm net_bt net_bt_admin net_bw_acct system log dsm
++    group audio camera drmrpc inet media mediadrm net_bt net_bt_admin net_bw_acct system log 
+     ioprio rt 4
+     writepid /dev/cpuset/foreground/tasks /dev/stune/foreground/tasks /dev/blkio/foreground/tasks
+     # audioflinger restarts itself when it loses connection with the hal
